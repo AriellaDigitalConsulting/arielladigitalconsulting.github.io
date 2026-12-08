@@ -1,0 +1,132 @@
+---
+// Privacy policy: the website, and the tools ADC hosts for LumApps customers (where ADC is a processor).
+// DRAFT: every [CHECK] needs an answer from ADC (and ideally counsel) before this page goes live.
+import LegalPage from '../components/LegalPage.astro';
+---
+
+<LegalPage
+  title="Privacy policy"
+  description="How Ariella Digital Consulting handles personal data on adc.dev and in the tools it hosts for LumApps customers."
+  updated="[CHECK] date of publication"
+>
+  <p>
+    This policy explains what personal data Ariella Digital Consulting, LLC (“ADC”, “we”) handles, why, and what you
+    can do about it. It covers two different situations: this website, where we decide what happens to your data, and
+    the tools we host for organizations that use LumApps, where we act on their behalf.
+  </p>
+
+  <h2>Who we are</h2>
+  <p>
+    Ariella Digital Consulting, LLC, [CHECK] registered address and state of incorporation.<br />
+    Privacy questions: <a href="mailto:[CHECK]privacy@arielladigitalconsulting.com">[CHECK] privacy@arielladigitalconsulting.com</a>
+  </p>
+
+  <h2>1. This website (adc.dev)</h2>
+  <p>For the website, ADC is the controller of your personal data.</p>
+  <table>
+    <thead><tr><th>What</th><th>Why</th><th>Who else sees it</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Pages visited, device and approximate location, through analytics cookies, <b>only if you accept them</b></td>
+        <td>To understand which content is useful (your consent)</td>
+        <td>Google Analytics</td>
+      </tr>
+      <tr>
+        <td>What you type in the contact form (name, email, company, region, topics, message)</td>
+        <td>To book the call you ask for and answer you (your request)</td>
+        <td>Calendly, which takes the booking: the form sends you there with your answers filled in</td>
+      </tr>
+      <tr>
+        <td>What you type in the site search</td>
+        <td>To answer your question from our pages</td>
+        <td>Google Cloud (hosting) and [CHECK] the AI provider behind the search</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    We keep contact and booking details as long as we are in touch, and [CHECK] retention period afterwards. We do not
+    sell personal data or use it for advertising.
+  </p>
+
+  <h2>2. Tools ADC hosts for LumApps customers</h2>
+  <p>
+    Some ADC tools run on ADC's infrastructure and read data from a customer's LumApps platform, for example the
+    <b>Events calendar</b> tool, which publishes LumApps events as calendar (ICS) links. For these tools, the customer
+    organization is the controller and ADC is a <b>processor</b>: we handle the data only to run the tool, on the
+    organization's instructions, under its agreement with ADC [CHECK: data processing agreement with each customer].
+    If you are an employee of that organization, contact it first to exercise your rights; we will help it answer.
+  </p>
+
+  <h3>Events calendar</h3>
+  <p>ADC starts processing data for an organization the moment one of its administrators creates a calendar.</p>
+  <table>
+    <thead><tr><th>Data</th><th>Purpose</th><th>Where and how long</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>The administrator's LumApps session (name, email, user and organization id)</td>
+        <td>Check that they are a LumApps platform administrator and act on their behalf</td>
+        <td>In memory, for the request only; never stored</td>
+      </tr>
+      <tr>
+        <td>Calendar settings: name, selected communities, the “read as” user's email, the creator's email, dates</td>
+        <td>Produce the calendar</td>
+        <td>Google Secret Manager, until the calendar is deleted</td>
+      </tr>
+      <tr>
+        <td>Credentials of the read-only LumApps application created for the calendar</td>
+        <td>Read events as the “read as” user</td>
+        <td>Encrypted in Google Secret Manager, until the calendar is deleted (test links: in memory, 2 hours at most)</td>
+      </tr>
+      <tr>
+        <td>Events: title, description, dates, location, community, link</td>
+        <td>Build the calendar file</td>
+        <td>Read from LumApps on request, cached in memory for 15 minutes; never stored</td>
+      </tr>
+      <tr>
+        <td>Audit trail: who created, changed, previewed or deleted which calendar, and when</td>
+        <td>Security and accountability</td>
+        <td>Google Cloud Logging, 365 days. No tokens, links, secrets or event contents</td>
+      </tr>
+      <tr>
+        <td>Technical request logs (IP address, user agent, time, address requested)</td>
+        <td>Operate and secure the service</td>
+        <td>Google Cloud Logging, [CHECK] 30 days</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    <b>Calendar links are not protected by a sign-in.</b> Anyone who has a calendar's address can see the events it
+    contains, as its “read as” user sees them. The organization's administrators decide which events go in a calendar
+    and who receives the link. Deleting the calendar disables the link and deletes its LumApps application and stored
+    credentials.
+  </p>
+
+  <h2>Sub-processors and transfers</h2>
+  <ul>
+    <li><b>Google Cloud</b> (Google LLC): hosting, secret storage and logs, in the United States (us-central1).</li>
+    <li><b>LumApps</b>: the data source, under the customer's own contract with LumApps.</li>
+  </ul>
+  <p>
+    Data from the European Economic Area, the UK or Switzerland is processed in the United States.
+    [CHECK] transfer mechanism (EU Standard Contractual Clauses, or the EU-U.S. Data Privacy Framework).
+    We will tell customers before adding or replacing a sub-processor.
+  </p>
+
+  <h2>Security</h2>
+  <p>
+    Traffic is encrypted (HTTPS). Credentials are stored encrypted, and only the service and a small number of ADC
+    administrators can access them. Calendar addresses contain a long random secret. We will notify affected customers
+    without undue delay if we become aware of a personal data breach.
+  </p>
+
+  <h2>Your rights</h2>
+  <p>
+    Depending on where you live (for example under the GDPR or US state laws), you can ask to access, correct, delete
+    or export your personal data, object to or restrict its use, and withdraw consent (for analytics: clear the cookie
+    choice in your browser). Write to the address above. For data in a tool we host for your employer, contact your
+    employer first. You can also complain to your data protection authority.
+  </p>
+
+  <h2>Changes</h2>
+  <p>We will update this page when our practices change, and change the date at the top.</p>
+</LegalPage>
