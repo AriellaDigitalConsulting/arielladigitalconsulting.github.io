@@ -2,51 +2,16 @@
 // Sample AI Readiness Report: ADC's own LumApps site, audited 15 December 2026.
 // Linked from the "Sample report" section of /ai-readiness-audit. Same palette and type as that page.
 import Base from '../../layouts/Base.astro';
+import AdcBotIcon from '../../components/AdcBotIcon.astro';
+import report from '../../data/ai-readiness-sample.json';
 
-const kpis = [
-  { value: '31%', label: 'of pages pass every check', note: '88 of 284 published pages, 15 December' },
-  { value: '9', of: 'of 12', label: 'ADC and LumApps searches find a suitable page first', note: 'Tested 15 December' },
-  { value: '2', of: 'of 15', label: 'general intranet searches give a good answer', note: 'Tested 24 November' },
-  { value: '69', label: 'pages were last edited by someone who has left', note: 'Account deleted or disabled' },
-];
-
-const searches = [
-  { topic: 'ADC widgets and LumApps admin', good: 9, buried: 0, wrong: 3 },
-  { topic: 'General intranet topics', good: 2, buried: 4, wrong: 9 },
-];
-
-const issues = [
-  { label: 'Not updated in 18 months', n: 177 },
-  { label: 'Last editor has left', n: 69 },
-  { label: 'News or job with no end date', n: 49 },
-  { label: 'Never viewed', n: 46 },
-  { label: 'Test or placeholder title', n: 45 },
-  { label: 'Missing tags', n: 15 },
-];
+// The report's numbers and the suggested questions all live in the JSON file, so a new sample is a data change.
+const { kpis, searches, conflicts, steps, method, questions } = report;
+const issues = report.issues.map((i) => ({ label: i.label, n: i.pages }));
 const maxIssue = Math.max(...issues.map((i) => i.n));
-
-const conflicts = [
-  { q: 'Do ADC widgets collect user data?', one: 'No, none of them', other: 'Soccer Predictions collects user IDs', fix: "Say most don't, and name the exceptions" },
-  { q: 'Do I sign anything for a trial?', one: 'No, because widgets store no user data', other: 'Advanced Survey stores responses', fix: 'Decide the rule for each widget' },
-  { q: 'Does Content Copier copy or move?', one: 'It moves content', other: 'It copies content', fix: 'Say "copies" everywhere' },
-  { q: 'What is the time off policy?', one: 'PTO for hourly staff, Freedom Plan for salaried', other: 'Generic advice written for employers', fix: 'Unpublish the generic page' },
-];
-
-const kb = [
-  { label: 'Keep as is', n: 56, tone: 'ok' },
-  { label: 'Archive', n: 51, tone: 'brand' },
-  { label: 'Check first', n: 8, tone: 'warn' },
-  { label: 'Fix the text', n: 5, tone: 'warn' },
-  { label: 'Unpublish now', n: 2, tone: 'bad' },
-];
+const kb = report.knowledgeBase.map((k) => ({ label: k.action, n: k.articles, tone: k.tone }));
 const kbTotal = kb.reduce((s, k) => s + k.n, 0);
-
-const steps = [
-  { title: 'Fix wrong answers', text: 'Correct the user data answer on both sites and take down the outdated pages that rank first.', tone: 'bad' },
-  { title: 'Clear test content', text: 'Archive test and placeholder pages. Nothing is deleted, so it can be undone.', tone: 'warn' },
-  { title: 'Separate demo from real', text: 'Move the sample intranet to its own site, kept out of search.', tone: 'brand' },
-  { title: 'Keep it current', text: 'Give every page an owner and a review date, then rerun the same searches.', tone: 'ok' },
-];
+const asOf = new Date(report.asOf).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 const pct = (n: number, d: number) => `${((n / d) * 100).toFixed(1)}%`;
 ---
@@ -65,7 +30,7 @@ const pct = (n: number, d: number) => `${((n / d) * 100).toFixed(1)}%`;
         <span class="pill"><span aria-hidden="true" class="dot"></span>Sample AI Readiness Report</span>
         <h1>Is the ADC site AI ready? <span class="hl">Not yet.</span></h1>
         <p class="lead">It answers questions about ADC widgets well. But only <strong>31%</strong> of its <strong>284</strong> published pages pass every content check, and an AI assistant can't tell the good ones from the rest.</p>
-        <p class="meta">We ran our own AI Readiness Audit on ADC's LumApps site. These are the real results, as of 16 December 2026.</p>
+        <p class="meta">We ran our own AI Readiness Audit on ADC's LumApps site. These are the real results, as of {asOf}.</p>
       </div>
     </section>
 
@@ -79,6 +44,28 @@ const pct = (n: number, d: number) => `${((n / d) * 100).toFixed(1)}%`;
             <span class="kpi-n">{k.note}</span>
           </div>
         ))}
+      </section>
+
+      <!-- ASK -->
+      <section class="ask" aria-labelledby="ask-h">
+        <div class="ask-head">
+          <AdcBotIcon size={40} />
+          <div>
+            <h2 id="ask-h">Ask about this report</h2>
+            <p class="sub">Questions people usually ask first. Answers come from the report's data.</p>
+          </div>
+        </div>
+        <div class="qs">
+          {questions.map((q, i) => (
+            <details class="qa" name="report-q" open={i === 0}>
+              <summary>{q.q}</summary>
+              <div class="a">
+                <span class="a-bot" aria-hidden="true"><AdcBotIcon size={24} /></span>
+                <p>{q.a}</p>
+              </div>
+            </details>
+          ))}
+        </div>
       </section>
 
       <!-- SEARCH -->
@@ -132,7 +119,7 @@ const pct = (n: number, d: number) => `${((n / d) * 100).toFixed(1)}%`;
             </thead>
             <tbody>
               {conflicts.map((c) => (
-                <tr><td class="q">{c.q}</td><td>{c.one}</td><td>{c.other}</td><td class="fix">{c.fix}</td></tr>
+                <tr><td class="q">{c.question}</td><td>{c.one}</td><td>{c.other}</td><td class="fix">{c.fix}</td></tr>
               ))}
             </tbody>
           </table>
@@ -170,10 +157,8 @@ const pct = (n: number, d: number) => `${((n / d) * 100).toFixed(1)}%`;
       <!-- METHOD -->
       <section class="method">
         <h2>How this was measured</h2>
-        <p>A page passes when none of these apply: not updated in 18 months, last editor gone, test or placeholder title, never viewed, missing tags, news or a job with no end date, duplicate title, unfinished draft. The check does not judge whether a page is accurate.</p>
-        <p>Searches were run in LumApps and Claude judged the top results as an AI assistant would use them. The two sets cover different topics and were tested on different days, so compare them as a guide only.</p>
-        <p>The conflicts come from a comparison of the ADC site and docs.adc.dev on likely topics. There may be others.</p>
-        <p class="asof">Data as of 16 December 2026.</p>
+        {method.map((m) => <p>{m}</p>)}
+        <p class="asof">Data as of {asOf}.</p>
       </section>
     </div>
 
@@ -232,6 +217,23 @@ const pct = (n: number, d: number) => `${((n / d) * 100).toFixed(1)}%`;
   .kpi-of { font-size: 20px; color: var(--faint); }
   .kpi-l { font-size: 15px; line-height: 1.4; font-weight: 600; color: var(--ink); }
   .kpi-n { font-size: 13px; color: var(--faint); }
+
+  /* ask */
+  .ask { background: var(--navy); color: #fff; border-radius: 20px; padding: clamp(20px, 4vw, 36px); display: flex; flex-direction: column; gap: 20px; }
+  .ask-head { display: flex; gap: 16px; align-items: center; }
+  .ask h2 { color: #fff; }
+  .ask .sub { color: #d4d2f5; }
+  .qs { display: flex; flex-direction: column; gap: 12px; }
+  .qa summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.35); font-weight: 600; font-size: 15px; color: #fff; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::after { content: '→'; color: var(--teal); }
+  .qa summary:hover { background: rgba(255, 255, 255, 0.1); }
+  .qa summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .qa[open] summary { background: var(--blue); border-color: var(--blue); }
+  .qa[open] summary::after { content: '↓'; color: #fff; }
+  .a { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; max-width: 760px; }
+  .a-bot { flex: none; padding-top: 4px; }
+  .a p { background: #fff; color: var(--ink); border-radius: 4px 18px 18px 18px; padding: 14px 18px; font-size: 15px; line-height: 1.6; }
 
   .card { border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 4vw, 36px); display: flex; flex-direction: column; gap: 14px; }
   .sub { font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 760px; }
