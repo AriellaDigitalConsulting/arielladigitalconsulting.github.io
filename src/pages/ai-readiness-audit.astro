@@ -288,6 +288,38 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
+  <!-- WAYS TO START -->
+  <section id="ways-to-start" style="max-width: 1200px; margin: 0 auto; padding: 112px 24px; display: flex; flex-direction: column; gap: 48px">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 760px">
+      <span style="font-size: 13px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: #362DFF">Ways to start</span>
+      <h2 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: clamp(32px, 3.8vw, 48px); line-height: 1.08; letter-spacing: -1px; color: #05006C">Run the check yourself, or let us run it with you.</h2>
+      <p style="margin: 0; font-size: 17px; line-height: 1.7; color: #4A4870">Start with the version that fits your security rules. Each one produces the same report, so you can move up a step without starting over.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+        <div style="background: #FFFFFF; border: 1px solid #E2E1F0; border-top: 6px solid #32E0C4; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #5A5890">Self-service</span>
+          <h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #05006C">AI Readiness Check</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #4A4870">A read-only check your team runs in the AI assistant you already use, connected to your own LumApps. Your content never reaches us.</p>
+          <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: #1B1A3A"><li>Pages checked, test searches judged, a four-step plan</li><li>Read-only: it cannot change anything</li><li>Your report, as one file you can print or share</li></ul>
+          <a class="btn-outline" href="/contact?topic=ai-readiness-check" style="margin-top: auto; align-self: flex-start; background: #FFFFFF; color: #362DFF; border: 1px solid #362DFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box">Request the check</a>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E2E1F0; border-top: 6px solid #362DFF; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #5A5890">Done with you</span>
+          <h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #05006C">AI Readiness Audit</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #4A4870">We run the audit with your team: real employee questions, every site, and a prioritised plan your owners can act on.</p>
+          <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: #1B1A3A"><li>Everything in the check, plus search analytics</li><li>Conflicting answers found, with the fix for each</li><li>A walkthrough of the results with your team</li></ul>
+          <a class="btn-primary" href="/contact?topic=ai-readiness-audit" style="margin-top: auto; align-self: flex-start; background: #362DFF; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box">Scope an audit</a>
+        </div>
+        <div style="background: #FFFFFF; border: 1px solid #E2E1F0; border-top: 6px solid #FFD458; border-radius: 24px; padding: 32px; display: flex; flex-direction: column; gap: 16px">
+          <span style="font-size: 12px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: #5A5890">Ongoing</span>
+          <h3 style="margin: 0; font-family: Archivo, sans-serif; font-weight: 800; font-size: 24px; line-height: 1.15; color: #05006C">Content curation</h3>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65; color: #4A4870">We turn the plan into done work and keep it that way.</p>
+          <ul style="margin: 0; padding-left: 20px; font-size: 15px; line-height: 1.7; color: #1B1A3A"><li>Owner digests and approved bulk cleanup</li><li>Archived, never deleted, and fully reversible</li><li>A monthly rerun of the same searches, before and after</li></ul>
+          <a class="btn-outline" href="/contact?topic=content-curation" style="margin-top: auto; align-self: flex-start; background: #FFFFFF; color: #362DFF; border: 1px solid #362DFF; text-decoration: none; font-weight: 600; font-size: 16px; padding: 13px 24px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; box-sizing: border-box">Talk to us</a>
+        </div>
+    </div>
+  </section>
+
   <!-- SAFETY STRIP -->
   <section aria-label="Safety commitments" style="background: #F7F7FC; border-bottom: 1px solid #ECEBF7">
     <div style="max-width: 1200px; margin: 0 auto; padding: 28px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; font-size: 15px; font-weight: 600; color: #3A3870">
@@ -323,5 +355,6 @@ import Base from '../layouts/Base.astro';
   .ara .btn-primary:hover { background: #2A22D6 !important; color: #FFFFFF; }
   .ara .btn-ghost:hover { background: rgba(255,255,255,0.12) !important; color: #FFFFFF; }
   .ara .btn-white:hover { background: #F1F0FF !important; color: #05006C; }
+  .ara .btn-outline:hover { background: #F1F0FF !important; color: #05006C; }
   .ara a:focus-visible { outline: 3px solid #FFD458; outline-offset: 3px; }
 </style>

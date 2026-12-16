@@ -2,7 +2,20 @@
 // Contact form in the homepage style. Step 1 of the booking funnel: the answers are
 // passed to Calendly as prefill parameters, and the visitor picks a slot there.
 
-const topics = ['Implementation', 'Integrations & Widgets', 'UI/UX Design', 'SME Support', 'Analytics', 'Beekeeper', 'Agents Hub, AskAI or MicroApps'];
+const topics = [
+  'Implementation',
+  'Integrations & Widgets',
+  'UI/UX Design',
+  'SME Support',
+  'Analytics',
+  'Beekeeper',
+  'Agents Hub, AskAI or MicroApps',
+  'AI readiness check',
+  'AI Readiness Audit',
+  'Content curation',
+];
+// /contact?topic=<slug> ticks that topic, so a page's call to action arrives preselected.
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const regions = [
   { value: 'NORAM', label: 'NORAM', hint: 'North America' },
   { value: 'EMEA', label: 'EMEA', hint: 'Europe, Middle East & Africa' },
@@ -44,7 +57,7 @@ const regions = [
       {
         topics.map((t) => (
           <label class="cf__chip">
-            <input type="checkbox" name="topics" value={t} />
+            <input type="checkbox" name="topics" value={t} data-topic={slug(t)} />
             <span>{t}</span>
           </label>
         ))
@@ -63,7 +76,12 @@ const regions = [
 <script>
   import { booking } from '../data/site';
 
+  const preselect = new URLSearchParams(location.search).get('topic');
   document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    if (preselect) {
+      const box = form.querySelector<HTMLInputElement>(`input[data-topic="${CSS.escape(preselect)}"]`);
+      if (box) box.checked = true;
+    }
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const data = new FormData(form);
