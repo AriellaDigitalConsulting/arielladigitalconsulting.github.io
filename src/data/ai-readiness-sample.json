@@ -1,0 +1,69 @@
+{
+  "subject": "ADC's LumApps site",
+  "asOf": "2026-12-16",
+  "verdict": {
+    "question": "Is the ADC site AI ready?",
+    "answer": "Not yet.",
+    "summary": "It answers questions about ADC widgets well. But only 31% of its 284 published pages pass every content check, and an AI assistant can't tell the good ones from the rest."
+  },
+  "pages": { "published": 284, "passing": 88, "checkedOn": "2026-12-15" },
+  "kpis": [
+    { "value": "31%", "label": "of pages pass every check", "note": "88 of 284 published pages, 15 December" },
+    { "value": "9", "of": "of 12", "label": "ADC and LumApps searches find a suitable page first", "note": "Tested 15 December" },
+    { "value": "2", "of": "of 15", "label": "general intranet searches give a good answer", "note": "Tested 24 November" },
+    { "value": "69", "label": "pages were last edited by someone who has left", "note": "Account deleted or disabled" }
+  ],
+  "searches": [
+    { "topic": "ADC widgets and LumApps admin", "testedOn": "2026-12-15", "good": 9, "buried": 0, "wrong": 3 },
+    { "topic": "General intranet topics", "testedOn": "2026-11-24", "good": 2, "buried": 4, "wrong": 9 }
+  ],
+  "issues": [
+    { "label": "Not updated in 18 months", "pages": 177 },
+    { "label": "Last editor has left", "pages": 69 },
+    { "label": "News or job with no end date", "pages": 49 },
+    { "label": "Never viewed", "pages": 46 },
+    { "label": "Test or placeholder title", "pages": 45 },
+    { "label": "Missing tags", "pages": 15 }
+  ],
+  "conflicts": [
+    { "question": "Do ADC widgets collect user data?", "one": "No, none of them", "other": "Soccer Predictions collects user IDs", "fix": "Say most don't, and name the exceptions" },
+    { "question": "Do I sign anything for a trial?", "one": "No, because widgets store no user data", "other": "Advanced Survey stores responses", "fix": "Decide the rule for each widget" },
+    { "question": "Does Content Copier copy or move?", "one": "It moves content", "other": "It copies content", "fix": "Say \"copies\" everywhere" },
+    { "question": "What is the time off policy?", "one": "PTO for hourly staff, Freedom Plan for salaried", "other": "Generic advice written for employers", "fix": "Unpublish the generic page" }
+  ],
+  "knowledgeBase": [
+    { "action": "Keep as is", "articles": 56, "tone": "ok" },
+    { "action": "Archive", "articles": 51, "tone": "brand" },
+    { "action": "Check first", "articles": 8, "tone": "warn" },
+    { "action": "Fix the text", "articles": 5, "tone": "warn" },
+    { "action": "Unpublish now", "articles": 2, "tone": "bad" }
+  ],
+  "steps": [
+    { "title": "Fix wrong answers", "text": "Correct the user data answer on both sites and take down the outdated pages that rank first.", "tone": "bad" },
+    { "title": "Clear test content", "text": "Archive test and placeholder pages. Nothing is deleted, so it can be undone.", "tone": "warn" },
+    { "title": "Separate demo from real", "text": "Move the sample intranet to its own site, kept out of search.", "tone": "brand" },
+    { "title": "Keep it current", "text": "Give every page an owner and a review date, then rerun the same searches.", "tone": "ok" }
+  ],
+  "method": [
+    "A page passes when none of these apply: not updated in 18 months, last editor gone, test or placeholder title, never viewed, missing tags, news or a job with no end date, duplicate title, unfinished draft. The check does not judge whether a page is accurate.",
+    "Searches were run in LumApps and Claude judged the top results as an AI assistant would use them. The two sets cover different topics and were tested on different days, so compare them as a guide only.",
+    "The conflicts come from a comparison of the ADC site and docs.adc.dev on likely topics. There may be others."
+  ],
+  "questions": [
+    {
+      "q": "What should we fix first?",
+      "a": "The wrong answers. Correct the user data answer on both sites, because customers ask it in security reviews, and take down the outdated pages that rank first in search. Two Knowledge Base articles should be unpublished now.",
+      "cites": ["conflicts", "steps", "knowledgeBase"]
+    },
+    {
+      "q": "Why do general intranet questions get bad answers?",
+      "a": "Only 2 of 15 general searches gave a good answer: in 4 the right page was buried and in 9 it was wrong or missing. Search keeps finding old pages first: 177 published pages haven't been updated in 18 months, 69 were last edited by someone who has left, and 45 have test or placeholder titles. The sample intranet also sits next to real content.",
+      "cites": ["searches", "issues", "steps"]
+    },
+    {
+      "q": "Is it safe to archive 51 Knowledge Base articles?",
+      "a": "Yes. Archiving deletes nothing, so it can be undone, and nothing has been changed yet. 8 articles are marked \"check first\" for a person to review before anything happens to them.",
+      "cites": ["knowledgeBase", "steps"]
+    }
+  ]
+}
