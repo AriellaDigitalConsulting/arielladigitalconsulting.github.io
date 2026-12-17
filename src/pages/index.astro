@@ -127,16 +127,16 @@ const shield = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
         </div>
 
         <div class="hero__visual">
-          <a class="mock mock--press" href="/news/adc-launches-ai-readiness-audit-for-lumapps">
+          <div class="mock mock--press">
             <div class="mock__head">
               <span class="mock__badge mock__badge--new">New offering</span>
               <span class="press__date">Nov 26, 2026</span>
             </div>
             <figure class="press__cover">
               <img src="/images/ai-readiness-audit-hero.webp" alt="" width="2000" height="1050" />            </figure>
-            <span class="press__title">ADC Launches AI Readiness Audit for LumApps</span>
-            <span class="press__more">Read the announcement <span aria-hidden="true">→</span></span>
-          </a>
+            <a class="press__title press__link" href="/ai-readiness-audit">ADC Launches AI Readiness Audit for LumApps</a>
+            <a class="press__more" href="/news/adc-launches-ai-readiness-audit-for-lumapps">Read the announcement <span aria-hidden="true">→</span></a>
+          </div>
           <div class="hero__stack ext">
             <div class="ext__label">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4v3a2 2 0 1 0 4 0V3h3v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3V3h7z"></path></svg>
@@ -560,6 +560,7 @@ const shield = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
     box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25);
   }
   .mock--press {
+    position: relative;
     flex: 1 1 220px;
     padding: 22px;
     gap: 14px;
@@ -611,17 +612,30 @@ const shield = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stro
     object-fit: cover;
   }
   .press__title {
+    color: inherit;
+    text-decoration: none;
     font-family: var(--f-display);
     font-weight: 800;
     font-size: 22px;
     line-height: 1.15;
   }
+  /* The whole card opens the AI Readiness Audit page; only "Read the announcement" opens the news post. */
+  .press__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
   .press__more {
+    position: relative;
+    z-index: 1;
+    align-self: flex-start;
+    text-decoration: none;
     font-size: 14px;
     font-weight: 700;
     color: var(--blue, #362dff);
   }
-  .mock--press:hover .press__more span {
+  .press__more:hover span {
     display: inline-block;
     transform: translateX(3px);
   }
