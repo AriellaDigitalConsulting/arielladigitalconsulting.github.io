@@ -1,18 +1,19 @@
 ---
 // Privacy policy: the website, and the tools ADC hosts for LumApps customers (where ADC is a processor).
-// DRAFT: every [CHECK] needs an answer from ADC (and ideally counsel) before this page goes live.
+// Facts come from "ADC hosted services - data and log retention" (adc-knowledge, read from Google Cloud on
+// 2026-12-17). DRAFT: every [CHECK] needs an answer from ADC (and ideally counsel) before this page goes live.
 import LegalPage from '../components/LegalPage.astro';
 ---
 
 <LegalPage
   title="Privacy policy"
-  description="How Ariella Digital Consulting handles personal data on adc.dev and in the tools it hosts for LumApps customers."
-  updated="9 December 2026"
+  description="How Ariella Digital Consulting handles personal data on adc.dev and in the tools it hosts for LumApps customers, and how long it keeps it."
+  updated="17 December 2026"
 >
   <p>
-    This policy explains what personal data Ariella Digital Consulting, LLC (“ADC”, “we”) handles, why, and what you
-    can do about it. It covers two different situations: this website, where we decide what happens to your data, and
-    the tools we host for organizations that use LumApps, where we act on their behalf.
+    This policy explains what personal data Ariella Digital Consulting, LLC (“ADC”, “we”) handles, why, how long we
+    keep it, and what you can do about it. It covers two different situations: this website, where we decide what
+    happens to your data, and the tools we host for organizations that use LumApps, where we act on their behalf.
   </p>
 
   <h2>Who we are</h2>
@@ -24,48 +25,81 @@ import LegalPage from '../components/LegalPage.astro';
   <h2>1. This website (adc.dev)</h2>
   <p>For the website, ADC is the controller of your personal data.</p>
   <table>
-    <thead><tr><th>What</th><th>Why</th><th>Who else sees it</th></tr></thead>
+    <thead><tr><th>What</th><th>Why</th><th>Who else sees it</th><th>How long</th></tr></thead>
     <tbody>
       <tr>
         <td>Pages visited, device and approximate location, through analytics cookies, <b>only if you accept them</b></td>
         <td>To understand which content is useful (your consent)</td>
         <td>Google Analytics</td>
+        <td>[CHECK: 2 or 14] months, the Google Analytics retention setting</td>
       </tr>
       <tr>
         <td>What you type in the contact form (name, email, company, region, topics, message)</td>
         <td>To book the call you ask for and answer you (your request)</td>
         <td>Calendly, which takes the booking: the form sends you there with your answers filled in</td>
+        <td>As long as we are in touch, then [CHECK] retention period</td>
       </tr>
       <tr>
         <td>What you type in the site search</td>
         <td>To answer your question from our pages</td>
         <td>Google Cloud (hosting) and OpenAI, which generates the answers</td>
+        <td>Technical logs, 30 days. [CHECK] OpenAI API retention (30 days by default)</td>
+      </tr>
+      <tr>
+        <td>Technical access logs of the web host (IP address, browser, page requested)</td>
+        <td>To deliver and secure the site</td>
+        <td>GitHub, which hosts the site</td>
+        <td>[CHECK] GitHub Pages log retention</td>
       </tr>
     </tbody>
   </table>
-  <p>
-    We keep contact and booking details as long as we are in touch, and [CHECK] retention period afterwards. We do not
-    sell personal data or use it for advertising.
-  </p>
+  <p>We do not sell personal data or use it for advertising.</p>
 
   <h2>2. Tools ADC hosts for LumApps customers</h2>
   <p>
-    Some ADC tools run on ADC's infrastructure and read data from a customer's LumApps platform, for example the
-    <b>Events calendar</b> tool, which publishes LumApps events as calendar (ICS) links. For these tools, the customer
-    organization is the controller and ADC is a <b>processor</b>: we handle the data only to run the tool, on the
-    organization's instructions, under its agreement with ADC [CHECK: data processing agreement with each customer].
-    If you are an employee of that organization, contact it first to exercise your rights; we will help it answer.
+    Some ADC tools run on ADC's infrastructure and read or store data from a customer's LumApps platform. For these
+    tools, the customer organization is the controller and ADC is a <b>processor</b>: we handle the data only to run
+    the tool, on the organization's instructions, under its agreement with ADC [CHECK: data processing agreement with
+    each customer]. If you are an employee of that organization, contact it first to exercise your rights; we will help
+    it answer.
   </p>
+  <p>The rules below apply to every hosted tool. The tables after them list what each tool handles.</p>
+  <ul>
+    <li>
+      <b>Technical logs.</b> Every hosted tool runs on Google Cloud, which logs each request: time, address requested,
+      IP address and browser, and the tool's own messages. These logs are kept <b>30 days</b>, then deleted
+      automatically. Google Cloud's administrative audit logs, which record changes ADC staff make to the
+      infrastructure and contain no end-user data, are kept 400 days.
+    </li>
+    <li>
+      <b>Addresses can carry secrets.</b> When a tool's address contains a token or a secret link, that address is in
+      the technical logs for those 30 days. Only a small number of ADC administrators can read them.
+    </li>
+    <li>
+      <b>Database backups</b> are kept 14 days on the database server and 30 days in Google Cloud Storage, then deleted.
+    </li>
+    <li>
+      <b>End of the engagement.</b> When a customer stops using a tool, or asks us to, we delete the data we store for
+      it, except for logs and backups, which expire as described above. [CHECK: true only once retention limits are set
+      on the stores that have none today: gamification events, MCP audit trail, analytics exports.]
+    </li>
+  </ul>
 
   <h3>Events calendar</h3>
-  <p>ADC starts processing data for an organization the moment one of its administrators creates a calendar.</p>
+  <p>
+    Publishes LumApps events as calendar (ICS) links. ADC starts processing data for an organization the moment one of
+    its administrators creates a calendar.
+  </p>
   <table>
     <thead><tr><th>Data</th><th>Purpose</th><th>Where and how long</th></tr></thead>
     <tbody>
       <tr>
         <td>The administrator's LumApps session (name, email, user and organization id)</td>
         <td>Check that they are a LumApps platform administrator and act on their behalf</td>
-        <td>In memory, for the request only; never stored</td>
+        <td>
+          Used for the request only. The session token reaches the configuration page in its address, so it is in the
+          technical logs for 30 days; it expires after about an hour
+        </td>
       </tr>
       <tr>
         <td>Calendar settings: name, selected communities, the “read as” user's email, the creator's email, dates</td>
@@ -83,14 +117,9 @@ import LegalPage from '../components/LegalPage.astro';
         <td>Read from LumApps on request, cached in memory for 15 minutes; never stored</td>
       </tr>
       <tr>
-        <td>Audit trail: who created, changed, previewed or deleted which calendar, and when</td>
+        <td>Activity: who created, changed, previewed or deleted which calendar, and when; each calendar download, with its link</td>
         <td>Security and accountability</td>
-        <td>Google Cloud Logging, 365 days. No tokens, links, secrets or event contents</td>
-      </tr>
-      <tr>
-        <td>Technical request logs (IP address, user agent, time, address requested)</td>
-        <td>Operate and secure the service</td>
-        <td>Google Cloud Logging, [CHECK] 30 days</td>
+        <td>Google Cloud Logging, 30 days</td>
       </tr>
     </tbody>
   </table>
@@ -101,9 +130,99 @@ import LegalPage from '../components/LegalPage.astro';
     credentials.
   </p>
 
+  <h3>LumApps MCP connector (AI assistants)</h3>
+  <p>
+    Lets an AI assistant read and write LumApps content as the signed-in user. Each customer has its own deployment.
+  </p>
+  <table>
+    <thead><tr><th>Data</th><th>Purpose</th><th>Where and how long</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>The user's LumApps session</td>
+        <td>Act as that user, with their permissions</td>
+        <td>Used for the request only, never stored</td>
+      </tr>
+      <tr>
+        <td>
+          Audit trail of each content creation and update: time, user, organization, action, result, content id, title,
+          address, site, content type, expiry date and what changed
+        </td>
+        <td>Let the customer trace what the assistant did, and on whose behalf</td>
+        <td>Google Cloud Storage, [CHECK] retention: kept with no limit today</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Gamification, predictions and recognition widgets</h3>
+  <p>
+    Soccer Predictions and the gamification widgets (Bunchball, Achievers) go through an ADC service that also issues
+    search tokens for some Coveo integrations. [CHECK: which widgets use it today.]
+  </p>
+  <table>
+    <thead><tr><th>Data</th><th>Purpose</th><th>Where and how long</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Gamification events and predictions: user, action, time [CHECK fields]</td>
+        <td>Score predictions, award points, show leaderboards</td>
+        <td>
+          ADC database (Hetzner, Germany) and Google BigQuery, [CHECK] retention: kept with no limit today
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Other hosted tools</h3>
+  <table>
+    <thead><tr><th>Tool</th><th>Data</th><th>Where and how long</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>LumApps DataLake MCP and Query the LumApps Datalake</td>
+        <td>
+          The questions asked and the query results, read from the customer's LumApps DataLake with the customer's
+          credentials [CHECK: what the service bucket stores]
+        </td>
+        <td>Technical logs, 30 days; [CHECK] service bucket</td>
+      </tr>
+      <tr>
+        <td>Search and Beekeeper token exchange</td>
+        <td>The user's session token, exchanged for a token of the connected service</td>
+        <td>Used for the request only; [CHECK] what the cache (Redis Cloud) keeps and for how long</td>
+      </tr>
+      <tr>
+        <td>Zoom Rooms Control Panel</td>
+        <td>The organization's Zoom credentials; room commands sent by users</td>
+        <td>Credentials in Google Secret Manager until the customer removes the tool</td>
+      </tr>
+      <tr>
+        <td>License Management and Toolbox tools</td>
+        <td>Licences per organization, and which administrator used a tool, when [CHECK fields]</td>
+        <td>ADC database (Hetzner, Germany), [CHECK] retention</td>
+      </tr>
+      <tr>
+        <td>Advanced Survey</td>
+        <td>[CHECK] answers stored by ADC, if any</td>
+        <td>[CHECK]</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>What ADC does not receive</h3>
+  <p>
+    Most ADC widgets run entirely inside LumApps, in the user's browser, and send nothing to ADC. When a widget
+    connects LumApps to another service (for example Achievers, Coveo or a stock price feed) without going through an
+    ADC tool listed above, the data goes directly to that service under the customer's own contract with it.
+  </p>
+  <p>
+    Work that ADC builds and runs for a single customer is covered by that customer's contract and data processing
+    agreement, not by this page.
+  </p>
+
   <h2>Sub-processors and transfers</h2>
   <ul>
-    <li><b>Google Cloud</b> (Google LLC): hosting, secret storage and logs, in the United States (us-central1).</li>
+    <li><b>Google Cloud</b> (Google LLC): hosting, secret storage, logs, BigQuery and file storage, in the United States (us-central1).</li>
+    <li><b>Hetzner Online</b> (Germany): the ADC database server and its backups, in Nuremberg.</li>
+    <li><b>Redis Cloud</b> (Redis Ltd.): short-lived cache for token exchange [CHECK: region].</li>
+    <li><b>OpenAI</b>: generates the answers of the website search, in the United States.</li>
     <li><b>LumApps</b>: the data source, under the customer's own contract with LumApps.</li>
   </ul>
   <p>
@@ -115,8 +234,8 @@ import LegalPage from '../components/LegalPage.astro';
   <h2>Security</h2>
   <p>
     Traffic is encrypted (HTTPS). Credentials are stored encrypted, and only the service and a small number of ADC
-    administrators can access them. Calendar addresses contain a long random secret. We will notify affected customers
-    without undue delay if we become aware of a personal data breach.
+    administrators can access them or read the logs. Calendar addresses contain a long random secret. We will notify
+    affected customers without undue delay if we become aware of a personal data breach.
   </p>
 
   <h2>Your rights</h2>
