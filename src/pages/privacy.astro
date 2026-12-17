@@ -76,14 +76,35 @@ import LegalPage from '../components/LegalPage.astro';
       the technical logs for those 30 days. Only a small number of ADC administrators can read them.
     </li>
     <li>
-      <b>Database backups</b> are kept 14 days on the database server and 30 days in Google Cloud Storage, then deleted.
+      <b>Database backups</b> are kept 14 days on the database server and 30 days in Google Cloud Storage (EU), then
+      deleted.
     </li>
     <li>
       <b>End of the engagement.</b> When a customer stops using a tool, or asks us to, we delete the data we store for
       it, except for logs and backups, which expire as described above. [CHECK: true only once retention limits are set
-      on the stores that have none today: gamification events, MCP audit trail, analytics exports.]
+      on the stores that have none today: widget usage, survey answers, gamification events, MCP audit trail, the ADC
+      databases.]
     </li>
   </ul>
+
+  <h3>Widget usage (all ADC widgets)</h3>
+  <p>
+    ADC widgets run inside LumApps, in the user's browser. Each time one loads, it sends ADC a usage record so we can
+    count licences.
+  </p>
+  <table>
+    <thead><tr><th>Data</th><th>Purpose</th><th>Where and how long</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>
+          Organization id and domain, site address, widget, a one-way hash of the user's LumApps identifier (not their
+          name or email), time and status
+        </td>
+        <td>Count active widgets and users for licensing</td>
+        <td>Google BigQuery and the ADC database (Hetzner, Germany), [CHECK: proposed 25 months; kept with no limit today]</td>
+      </tr>
+    </tbody>
+  </table>
 
   <h3>Events calendar</h3>
   <p>
@@ -196,21 +217,32 @@ import LegalPage from '../components/LegalPage.astro';
       <tr>
         <td>License Management and Toolbox tools</td>
         <td>Licences per organization, and which administrator used a tool, when [CHECK fields]</td>
-        <td>ADC database (Hetzner, Germany), [CHECK] retention</td>
+        <td>ADC database (Hetzner, Germany), [CHECK] retention: kept with no limit today</td>
+      </tr>
+      <tr>
+        <td>Content import (CSV files)</td>
+        <td>The file an administrator uploads to import content and FAQs</td>
+        <td>Google Cloud Storage, deleted automatically after 3 days</td>
       </tr>
       <tr>
         <td>Advanced Survey</td>
-        <td>[CHECK] answers stored by ADC, if any</td>
-        <td>[CHECK]</td>
+        <td>
+          Survey answers and their totals, per organization [CHECK: whether answers identify the respondent]; a log line
+          each time the organization's webhooks are triggered. PDF exports are generated on request and not stored
+        </td>
+        <td>
+          Google Cloud Storage and BigQuery, until the customer asks us to delete them [CHECK: kept with no limit today]
+        </td>
       </tr>
     </tbody>
   </table>
 
   <h3>What ADC does not receive</h3>
   <p>
-    Most ADC widgets run entirely inside LumApps, in the user's browser, and send nothing to ADC. When a widget
-    connects LumApps to another service (for example Achievers, Coveo or a stock price feed) without going through an
-    ADC tool listed above, the data goes directly to that service under the customer's own contract with it.
+    Apart from the usage record above, most ADC widgets send nothing to ADC: they work in the user's browser with
+    LumApps. When a widget connects LumApps to another service (for example Achievers, Coveo or a stock price feed)
+    without going through an ADC tool listed above, the data goes directly to that service under the customer's own
+    contract with it.
   </p>
   <p>
     Work that ADC builds and runs for a single customer is covered by that customer's contract and data processing
@@ -219,8 +251,8 @@ import LegalPage from '../components/LegalPage.astro';
 
   <h2>Sub-processors and transfers</h2>
   <ul>
-    <li><b>Google Cloud</b> (Google LLC): hosting, secret storage, logs, BigQuery and file storage, in the United States (us-central1).</li>
-    <li><b>Hetzner Online</b> (Germany): the ADC database server and its backups, in Nuremberg.</li>
+    <li><b>Google Cloud</b> (Google LLC): hosting, secret storage, logs, BigQuery and file storage, in the United States; database backups in the EU.</li>
+    <li><b>Hetzner Online</b> (Germany): the ADC database server, in Nuremberg.</li>
     <li><b>Redis Cloud</b> (Redis Ltd.): short-lived cache for token exchange [CHECK: region].</li>
     <li><b>OpenAI</b>: generates the answers of the website search, in the United States.</li>
     <li><b>LumApps</b>: the data source, under the customer's own contract with LumApps.</li>
